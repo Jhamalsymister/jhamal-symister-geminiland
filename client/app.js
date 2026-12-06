@@ -2,6 +2,10 @@ import { createMeadowWorldEngine } from "./voxel/meadow_engine.js";
 import { createCharacterBuilderController } from "./character_builder.js";
 import { createDriveController } from "./drive_modal.js";
 import { createMultiplayerClient } from "./multiplayer_client.js";
+import { initAnalytics } from "./analytics.js";
+
+// Initialize Vercel Web Analytics
+initAnalytics();
 
 const urlParams = new URLSearchParams(location.search);
 const isOgCapture = urlParams.get("og") === "1";

@@ -172,8 +172,10 @@ function tryServeStaticFile(req: NodeIncomingReq, res: NodeServerRes, rootDir: s
   if (req.method !== "GET" && req.method !== "HEAD") return false;
   const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
   const cleanRel = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
-  const resolved = path.resolve(rootDir, cleanRel);
-  if (!resolved.startsWith(path.resolve(rootDir))) {
+  const baseFull = path.resolve(rootDir);
+  const resolved = path.resolve(baseFull, cleanRel);
+  const rel = path.relative(baseFull, resolved);
+  if (rel === ".." || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel)) {
     return false;
   }
   if (!fs.existsSync(resolved) || !fs.statSync(resolved).isFile()) {
